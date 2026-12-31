@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SettleFlow — Activity Feed &amp; Transaction History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ef2886a06eaf16a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#4A6864',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C573A',
+        'light-on-tertiary-container': '#FFE5DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#304E4B',
+        'dark-on-secondary-container': '#9EBFBA',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#9C573A',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006A63',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+        'row-optimistic': '380ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'row-optimistic': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'row-optimistic': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes enterUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes optimisticRowIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes rollbackOut {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(24px) scale(0.97);
+      }
+    }
+
+    @keyframes toastSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter-1 { animation: enterUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 40ms; }
+    .animate-enter-2 { animation: enterUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 100ms; }
+    .animate-enter-3 { animation: enterUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 160ms; }
+    .animate-optimistic { animation: optimisticRowIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .animate-rollback { animation: rollbackOut 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .animate-toast { animation: toastSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary-container dark:selection:bg-dark-secondary-container selection:text-light-on-secondary-container dark:selection:text-dark-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell (Matches GroupBalances) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">SettleFlow</span>
+          </div>
+          <span class="hidden sm:inline-block h-5 w-px bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Flatmates · 3 members</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div id="redis-status-pill" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
+            <span id="redis-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">group:101:balances · 2ms</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="sim-optimistic-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add expense</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Interactive Simulation Bar -->
+      <section class="animate-enter-1 flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Activity &amp; transaction history</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Instant Angular Signals updates paired with idempotency protection and append-only PostgreSQL audit logs.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="sim-rollback-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[16px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">sync_problem</span>
+            <span data-design-text-token="label-sm">Simulate server rollback</span>
+          </button>
+
+          <button id="sim-idempotency-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-sm">Test 3x rapid click</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Split Grid: Left 8 Cols (Transaction Feed) + Right 4 Cols (ACID & Idempotency Telemetry) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 8 Columns: Filterable Activity & Transaction History -->
+        <section class="lg:col-span-8 animate-enter-2 flex flex-col gap-gutter-md">
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filter transactions">
+              <button type="button" data-filter="all" class="filter-tab px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">All events</span>
+              </button>
+              <button type="button" data-filter="expense" class="filter-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <span data-design-text-token="label-sm">Expenses</span>
+              </button>
+              <button type="button" data-filter="settlement" class="filter-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <span data-design-text-token="label-sm">Settlements</span>
+              </button>
+            </div>
+            <span id="history-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 records</span>
+          </div>
+
+          <!-- Feed Container -->
+          <div id="activity-feed-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Right 4 Columns: ACID Transaction & Idempotency Inspector -->
+        <aside class="lg:col-span-4 animate-enter-3 flex flex-col gap-gutter-lg">
+
+          <!-- Latest ACID Transaction Breakdown -->
+          <!-- COMPONENT: card-elevated -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">database</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">ACID transaction</h2>
+              </div>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">All-or-nothing</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">1. expenses</span>
+                <span id="acid-expense-row" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You paid 60000 paise for Dinner</span>
+              </div>
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">2. expense_splits</span>
+                <span id="acid-splits-row" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3 rows × 20000 paise (You, Rahul, Priya)</span>
+              </div>
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">3. audit_logs</span>
+                <span id="acid-audit-row" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Immutable entry appended · 9:30 PM</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Idempotency Guard Log -->
+          <section class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">shield</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Idempotency log</h2>
+              </div>
+              <span id="blocked-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0 blocked</span>
+            </header>
+
+            <div id="idempotency-log-list" class="flex flex-col gap-gutter-xs">
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">req-41c2d8</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Processed once</span>
+              </div>
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">req-19f8a2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Processed once</span>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Status Toast -->
+  <div id="status-toast" hidden class="fixed bottom-gutter-lg right-gutter-lg z-40 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface px-gutter-md py-gutter-sm shadow-lg flex items-center gap-gutter-sm animate-toast">
+    <span id="status-toast-icon" class="material-symbols-outlined text-[18px] text-light-inverse-primary dark:text-dark-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="status-toast-text" data-design-text-token="body-md" class="font-body text-body-md">ACID transaction committed</span>
+  </div>
+
+  <script>
+    (function () {
+      let currentFilter = 'all';
+      let blockedCount = 0;
+
+      const feedItems = [
+        {
+          id: 'tx-1',
+          type: 'expense',
+          title: 'Dinner',
+          actor: 'You',
+          amountPaise: 60000,
+          splitDetail: 'Split equally · ₹200 each (20000 paise)',
+          time: 'Today · 9:30 PM',
+          idempotencyKey: 'req-41c2d8',
+          status: 'committed'
+        },
+        {
+          id: 'tx-2',
+          type: 'expense',
+          title: 'Groceries',
+          actor: 'Rahul',
+          amountPaise: 60000,
+          splitDetail: 'Split equally · ₹200 each (20000 paise)',
+          time: 'Yesterday · 6:15 PM',
+          idempotencyKey: 'req-19f8a2',
+          status: 'committed'
+        },
+        {
+          id: 'tx-3',
+          type: 'settlement',
+          title: 'Priya settled with You',
+          actor: 'Priya',
+          amountPaise: 20000,
+          splitDetail: 'Min-Cash-Flow direct settlement · Redis invalidated',
+          time: '2 days ago',
+          idempotencyKey: 'req-72e1b0',
+          status: 'committed'
+        }
+      ];
+
+      function formatINR(paise) {
+        const rupees = Math.round(paise / 100);
+        return '₹' + rupees.toLocaleString('en-IN');
+      }
+
+      function showToast(message, isError) {
+        const toast = document.getElementById('status-toast');
+        const icon = document.getElementById('status-toast-icon');
+        const text = document.getElementById('status-toast-text');
+        text.textContent = message;
+        icon.textContent = isError ? 'error' : 'check_circle';
+        toast.hidden = false;
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.hidden = true;
+        }, 3000);
+      }
+
+      function updateAcidInspector(item) {
+        const eachPaise = Math.round(item.amountPaise / 3);
+        document.getElementById('acid-expense-row').textContent = `${item.actor} paid ${item.amountPaise} paise for ${item.title}`;
+        document.getElementById('acid-splits-row').textContent = `3 rows × ${eachPaise} paise (You, Rahul, Priya)`;
+        document.getElementById('acid-audit-row').textContent = `Immutable entry appended · ${item.time}`;
+      }
+
+      function renderFeed(animateId, rollbackId) {
+        const filtered = feedItems.filter((item) => currentFilter === 'all' || item.type === currentFilter);
+        document.getElementById('history-count-label').textContent = `${filtered.length} ${filtered.length === 1 ? 'record' : 'records'}`;
+
+        const list = document.getElementById('activity-feed-list');
+        list.innerHTML = filtered.map((item) => {
+          const isOptimistic = item.id === animateId;
+          const isRollingBack = item.id === rollbackId;
+          const animClass = isRollingBack ? 'animate-rollback ' : isOptimistic ? 'animate-optimistic ' : '';
+
+          let statusBadge = `<span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ACID committed</span>`;
+          if (item.status === 'syncing') {
+            statusBadge = `<span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container dark:bg-dark-secondary-container font-mono text-mono-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Optimistic · syncing…</span>`;
+          } else if (item.status === 'failed') {
+            statusBadge = `<span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-error-container dark:bg-dark-error-container font-mono text-mono-sm text-light-on-error-container dark:text-dark-on-error-container">Rolled back</span>`;
+          }
+
+          const iconName = item.type === 'settlement' ? 'swap_horiz' : 'receipt_long';
+
+          return `
+            <article
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="${animClass}rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low"
+            >
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${iconName}</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${item.title}</h3>
+                    ${statusBadge}
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${item.splitDetail}</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${item.actor} · ${item.time}</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${item.idempotencyKey}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-gutter-xs shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">${formatINR(item.amountPaise)}</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${item.amountPaise} p</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Filter tabs
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.getAttribute('data-filter');
+          document.querySelectorAll('.filter-tab').forEach((t) => {
+            const active = t === tab;
+            t.className = active
+              ? 'filter-tab px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'filter-tab px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low';
+          });
+          renderFeed(null, null);
+        });
+      });
+
+      // Simulate Optimistic Add
+      document.getElementById('sim-optimistic-btn').addEventListener('click', () => {
+        const key = 'req-' + Math.random().toString(16).slice(2, 8);
+        const newId = 'tx-' + Date.now();
+        const newItem = {
+          id: newId,
+          type: 'expense',
+          title: 'Metro tickets',
+          actor: 'You',
+          amountPaise: 30000,
+          splitDetail: 'Split equally · ₹100 each (10000 paise)',
+          time: 'Just now',
+          idempotencyKey: key,
+          status: 'syncing'
+        };
+        feedItems.unshift(newItem);
+        renderFeed(newId, null);
+
+        setTimeout(() => {
+          newItem.status = 'committed';
+          renderFeed(null, null);
+          updateAcidInspector(newItem);
+          showToast('Saved Metro tickets in PostgreSQL (30000 paise)', false);
+        }, 900);
+      });
+
+      // Simulate Server Rollback
+      document.getElementById('sim-rollback-btn').addEventListener('click', () => {
+        const key = 'req-' + Math.random().toString(16).slice(2, 8);
+        const newId = 'tx-fail-' + Date.now();
+        const failItem = {
+          id: newId,
+          type: 'expense',
+          title: 'Cab ride',
+          actor: 'You',
+          amountPaise: 45000,
+          splitDetail: 'Split equally · ₹150 each (15000 paise)',
+          time: 'Just now',
+          idempotencyKey: key,
+          status: 'syncing'
+        };
+        feedItems.unshift(failItem);
+        renderFeed(newId, null);
+
+        setTimeout(() => {
+          failItem.status = 'failed';
+          renderFeed(null, newId);
+          setTimeout(() => {
+            const idx = feedItems.findIndex((x) => x.id === newId);
+            if (idx !== -1) feedItems.splice(idx, 1);
+            renderFeed(null, null);
+            showToast("Server unreachable — rolled back 'Cab ride'", true);
+          }, 340);
+        }, 950);
+      });
+
+      // Simulate 3x Rapid Tap (Idempotency)
+      document.getElementById('sim-idempotency-btn').addEventListener('click', () => {
+        const sharedKey = 'req-98a7b6';
+        blockedCount += 2;
+        document.getElementById('blocked-count-badge').textContent = `${blockedCount} blocked`;
+
+        const logList = document.getElementById('idempotency-log-list');
+        const entry1 = document.createElement('div');
+        entry1.className = 'animate-optimistic rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm';
+        entry1.innerHTML = `
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">${sharedKey}</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">2 duplicates ignored</span>
+        `;
+        logList.prepend(entry1);
+        showToast('3x tap detected — 2 duplicate requests blocked by req-98a7b6', false);
+      });
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-toggle-icon');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        if (localStorage.getItem('settleflow-theme') === 'dark') applyTheme(true);
+      } catch (_) {}
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const nextDark = !document.documentElement.classList.contains('dark');
+          applyTheme(nextDark);
+          try { localStorage.setItem('settleflow-theme', nextDark ? 'dark' : 'light'); } catch (_) {}
+        });
+      }
+
+      renderFeed(null, null);
+    })();
+  </script>
+
+
+</body></html>

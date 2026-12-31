@@ -1,0 +1,6 @@
+{
+  "name": "SettleFlow",
+  "description": "Group expense splitting with integer-paise ledger accuracy, Min-Cash-Flow debt simplification, dual-token session security, idempotency protection, and append-only audit logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
